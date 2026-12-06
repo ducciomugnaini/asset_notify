@@ -19,6 +19,13 @@ Per verificare subito un asset, seleziona la sua riga e premi **Prova notifica**
 | Azioni ed ETF | [EODHD Free](https://eodhd.com/register) | `AAPL.US` / `USD`, `VTI.US` / `USD`, `ENI.MI` / `EUR`, `SAP.XETRA` / `EUR` |
 | Criptovalute | [CoinGecko Demo](https://docs.coingecko.com/demo/reference/authentication) | ID `bitcoin` o `ethereum` / `EUR` |
 
+### Come recuperare le chiavi API
+
+- **Azioni ed ETF (EODHD):** crea un account gratuito dalla pagina [EODHD Free](https://eodhd.com/register), accedi alla [dashboard EODHD](https://eodhd.com/dashboard) e copia il valore **API token**. Incollalo nel campo **Chiave EODHD** delle Impostazioni. La chiave personale è necessaria anche per la ricerca tramite ISIN; il token pubblico `demo` non è sufficiente.
+- **Criptovalute (CoinGecko):** crea un account dal [portale CoinGecko](https://www.coingecko.com/account) e recupera la chiave dalla sezione API del [Developer Dashboard](https://www.coingecko.com/en/developers/dashboard). Incollala nel campo **Chiave CoinGecko Demo** delle Impostazioni. Per questa app serve una chiave Demo compatibile con l'header `x-cg-demo-api-key`.
+
+Le chiavi vanno inserite direttamente nel pannello **Impostazioni** e non nel file `apiKey`: quel file è riservato a eventuali prove locali e non viene usato per configurare l'app. Non pubblicare mai le chiavi nel repository o nelle schermate condivise. Asset Notify le salva cifrate nel profilo Windows dell'utente corrente.
+
 Per azioni ed ETF usa il [codice strumento e borsa di EODHD](https://eodhd.com/financial-apis/covered-tickers-eodhd). La valuta o unità inserita per EODHD deve corrispondere a quella della quotazione (per esempio `GBX` per penny britannici): l'app non la verifica né effettua conversioni. La disponibilità dipende dal simbolo e dal piano associato alla chiave. Le quotazioni statunitensi di esempio sono verificabili con il token demo pubblico; quel token non è abilitato per Milano. La copertura effettiva di Milano e delle altre borse europee va verificata con una chiave Free personale.
 
 La [ricerca ISIN](https://eodhd.com/financial-apis/search-api-for-stocks-etfs-mutual-funds) richiede una chiave EODHD personale (il token `demo` non funziona) e consuma una chiamata EODHD. Indica le quotazioni attive trovate; non garantisce che i prezzi siano accessibili con il tuo piano. Dopo la scelta l'app salva il ticker con la borsa e la valuta della quotazione selezionata.
