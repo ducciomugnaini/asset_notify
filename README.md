@@ -49,3 +49,13 @@ dotnet publish .\AssetNotify.csproj -c Release -r win-x64 --self-contained false
 ```
 
 Il file `publish\AssetNotify.exe` richiede il **.NET 10 Desktop Runtime x64**. I test usano risposte API simulate, una configurazione temporanea e non inviano notifiche reali a Windows. Il test della finestra richiede una sessione Windows interattiva.
+
+## Avvio automatico
+
+Per avviare automaticamente l'applicazione all'accesso a Windows, eseguire PowerShell dalla root della repository:
+
+```powershell
+.\scripts\Install-AssetNotifyStartup.ps1
+```
+
+Lo script verifica la presenza di `publish\AssetNotify.exe` e crea il collegamento `AssetNotify.lnk` nella cartella di avvio dell'utente corrente.
